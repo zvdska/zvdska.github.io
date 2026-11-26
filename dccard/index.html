@@ -289,6 +289,7 @@ async function loadCounts() {
   }
   if (!s) { try { s = localStorage.getItem('album'); } catch (e) {} }
   if (!(s && decode(s))) buildIds();
+  else if (cfg.cards === 200 && cfg.stickers === 10) { cfg = { cards: 187, stickers: 12 }; buildIds(); save(); }   // restore correct numbering
 }
 
 /* ---------- storage: images (IndexedDB hi-res + CloudStorage lo-res) ---------- */
